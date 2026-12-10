@@ -18,8 +18,8 @@
 \item
 Тип подписываемых данных (компонент~\code{eContentType}, вложенный 
 в~\code{encapContentInfo}) должен принимать одно из следующих значений:
-
-\begin{enumerate}
+%
+\begin{itemize}
 \item
 \code{id-ct-TSTInfo}, если подписывается ответ СШВ (см.~\ref{FMT.TSP.Resp});
 \item
@@ -47,7 +47,7 @@
 отзыв сертификата (см.~\ref{PROCESSES.Revoke});
 \item
 \code{bpki-ct-resp}, если подписывается ответ УЦ (см.~\ref{FMT.BPKIResp}).
-\end{enumerate}
+\end{itemize}
 
 Первый идентификатор определен в СТБ~34.101.82, второй~--- в СТБ~
 34.101.81, остальные~--- в приложении~\ref{ASN1}.
@@ -62,7 +62,8 @@
 Список данных о подписантах (компонент~\code{signerInfos}) должен содержать
 единственный контейнер типа~\code{SignerInfo}, и этот контейнер должен быть
 заполнен следующим образом:
-\begin{enumerate}
+%
+\begin{itemize}
 \item
 версия (компонент \code{version}) должна равняться~$1$;
 \item
@@ -90,5 +91,5 @@
 и должна быть единственной;
 \item
 список неподписанных атрибутов (\code{unsignedAttrs}) должен быть пуст.
-\end{enumerate}
+\end{itemize}
 \end{enumerate}

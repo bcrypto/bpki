@@ -14,6 +14,7 @@
 (компонент~\code{type})~--- значение (компонент~\code{values})>>.
 
 Разрешается использовать следующие атрибуты:
+%
 \begin{enumerate}
 \item
 Атрибут~\code{challengePassword}. Определен в~\cite{PKCS9}.
@@ -47,6 +48,7 @@
 \subsection{Атрибут~\code{challengePassword}}\label{FMT.CSR.CP}
 
 Строка~--- значение атрибута~\code{challengePassword} состоит из двух частей:
+%
 \begin{enumerate} 
 \item
 Билет выпуска сертификата. Используется в сценарии~\code{Enroll3} 
@@ -71,8 +73,9 @@
 
 \subsection{Атрибут~\code{extensionRequest}}\label{FMT.CSR.ER}
 
-В атрибуте \code{extensionRequest} могут быть указаны следующие 
-расширения сертификата:
+В атрибуте \code{extensionRequest} могут быть указаны следующие расширения 
+сертификата:
+%
 \begin{enumerate}
 \item 
 \code{ExtKeyUsage}. Расширение указывается в тех случаях, когда будущий субъект
@@ -81,7 +84,7 @@
 идентификаторы~\code|bpki-eku-serverTM|/\code|bpki-eku-clientTM|
 (см.~\ref{FMT.Ext.EKU}).
 
-\item 
+\item
 \code{SubjectAltName}. В расширении указываются дополнительные идентификационные
 атрибуты (см.~\ref{ENTITIES.SAN}). Расширение должны включать в свои запросы
 TLS-сервер и КА, могут включать другие стороны.
