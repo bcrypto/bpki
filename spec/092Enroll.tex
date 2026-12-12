@@ -210,8 +210,8 @@
 
 УЦ обрабатывает запрос по следующему алгоритму.
 
-\begin{enumerate}
-\item
+\begin{enumerate}[label=\arabic*,ref=\arabic*]
+\item\label{Step.PROCESSES.Enroll.Id}
 Вычислить идентификатор запроса, применив алгоритм хэширования~\code{belt-hash}.
 Запомнить идентификатор.
 
@@ -219,18 +219,18 @@
 Снять защиту с запроса как контейнера~\code{EnvelopedData} и определить
 вложенные в контейнер данные.
 
-\item
+\item\label{Step.PROCESSES.Enroll12}
 Если в~\code{EnvelopedData} вложен контейнер~\code{SignedData}
 (сценарии~\code{Enroll1} или~\code{Enroll2}), то выполнить следующие шаги:
 %
-\begin{enumerate}
-\item
+\begin{enumerate}[label=\arabic*),ref=\arabic{enumi}.\arabic*]
+\item\label{Step.PROCESSES.Enroll12.ValCert}
 найти в контейнере \code{SignedData} сертификат отправителя и проверить, что в
 его расширении \code{CertificatePolicies} установлена роль РЦ (см.
 таблицу~\ref{Table.ENTITIES.Roles});
-\item
+\item\label{Step.PROCESSES.Enroll12.Bind}
 cвязать открытый ключ из сертификата отправителя с идентификатором запроса;
-\item                                                    
+\item\label{Step.PROCESSES.Enroll12.ValSignedData}
 проверить, что в контейнер~\code{SignedData} вложены данные типа
 \code{bpki-ct-enroll1-req} (сценарий~\code{Enroll1}) или
 \code{bpki-ct-enroll2-req} (сценарий~\code{Enroll2});
@@ -253,17 +253,17 @@ cвязать открытый ключ из сертификата отправ
 запроса (при наличии).
 \end{enumerate}
 
-\item
+\item\label{Step.PROCESSES.Enroll3}
 Если в~\code{EnvelopedData} вложен запрос на получение сертификата
 (сценарий~\code{Enroll3}), то выполнить следующие шаги:
 %
-\begin{enumerate}
+\begin{enumerate}[label=\arabic*),ref=\arabic{enumi}.\arabic*]
 \item
 проверить подпись запроса на указанном в запросе открытом ключе;
 \item
 проверить, что уровень стойкости открытого ключа запроса не выше уровня стойкости 
 открытого ключа УЦ;
-\item
+\item\label{Step.PROCESSES.Enroll3.Bind}
 связать открытый ключ из запроса с идентификатором запроса;
 \item
 сравнить указанные в запросе идентификационные данные с предварительно
@@ -279,23 +279,23 @@ cвязать открытый ключ из сертификата отправ
 (при наличии).
 \end{enumerate}
 
-\item
+\item\label{Step.PROCESSES.Enroll.Issue}
 Выпустить сертификат:
 %
-\begin{enumerate}
+\begin{enumerate}[label=\arabic*),ref=\arabic{enumi}.\arabic*]
 \item
 перенести в сертификат идентификационные данные субъекта из запроса;
 \item
 указать в сертификате собственные идентификационные данные (как эмитента);
 \item
 выбрать новый серийный номер сертификата;
-\item
+\item\label{Step.PROCESSES.Enroll.Issue.SetFrom}
 установить начало действия сертификата~-- текущий момент времени;
 \item
 окончание действия сертификата задать в соответствии с
 таблицей~\ref{Table.CERT.Validity} или ее уточнением и с учетом информационной
 строки, переданной через~\code{challengePassword};
-\item
+\item\label{Step.PROCESSES.Enroll.Issue.SetValidity}
 если в запрос включен атрибут~\code{certificateValidity}, то учесть
 рекомендованные в нем начало и окончание действия. Игнорировать рекомендуемое
 начало действия, если оно отстоит от текущего момента времени более чем на
@@ -313,8 +313,10 @@ $30$~сут. Игнорировать рекомендуемое окончан�
 возвратом соответствующего кода ошибки.
 
 Кроме выходных сертификата или кода ошибки, УЦ дополнительно фиксирует
-идентификатор запроса (шаг 1) и, возможно, связывает с ним открытый ключ 
-(шаги 3а, 4в). Эти данные будут использоваться для подготовки ответа.
+идентификатор запроса (шаг~\ref{Step.PROCESSES.Enroll.Id}) и, возможно, 
+связывает с ним открытый ключ (шаги \ref{Step.PROCESSES.Enroll12.Bind}, 
+\ref{Step.PROCESSES.Enroll3.Bind}). Эти данные будут использоваться для 
+подготовки ответа.
 
 \subsection{Возврат ответа}\label{PROCESSES.Enroll.Resp}
 
